@@ -1,14 +1,201 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
-    <title>Flask MVC Exemplo</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Verde</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            background: linear-gradient(135deg,
+                    #0f5132,
+                    #198754,
+                    #20c997);
+        }
+
+        body::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at top left, #34d39955, transparent 35%),
+                radial-gradient(circle at bottom right, #10b98155, transparent 35%);
+        }
+
+        .login-card {
+            position: relative;
+            z-index: 10;
+            width: 400px;
+            padding: 40px;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, .3);
+            text-align: center;
+            color: white;
+        }
+
+        .logo {
+            width: 90px;
+            height: 90px;
+            margin: auto;
+            margin-bottom: 20px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 40px;
+            background: rgba(255, 255, 255, .15);
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #d1fae5;
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            margin-bottom: 18px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            outline: none;
+            background: rgba(255, 255, 255, .15);
+            color: white;
+            font-size: 15px;
+        }
+
+        input::placeholder {
+            color: #e9fff4;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            background: #22c55e;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        button:hover {
+            background: #16a34a;
+            transform: translateY(-2px);
+        }
+
+        .links {
+            margin-top: 18px;
+        }
+
+        .links a {
+            color: #d1fae5;
+            text-decoration: none;
+        }
+
+        .links a:hover {
+            color: white;
+        }
+
+        #message {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        @media(max-width:500px) {
+
+            .login-card {
+                width: 90%;
+                padding: 30px;
+            }
+
+        }
+    </style>
 </head>
+
 <body>
-    <div class="container">
-        <h1>Aplicação Flask estruturada em MVC</h1>
-        <p class="status">Status: {{ status_db }}</p>
+
+    <div class="login-card">
+
+        <div class="logo">🌿</div>
+
+        <h1>Bem-vindo</h1>
+        <p class="subtitle">Faça login para continuar</p>
+
+        <form id="loginForm">
+
+            <div class="input-group">
+                <input type="email" id="email" placeholder="Digite seu e-mail" required>
+            </div>
+
+            <div class="input-group">
+                <input type="password" id="password" placeholder="Digite sua senha" required>
+            </div>
+
+            <button type="submit">
+                Entrar
+            </button>
+
+            <div class="links">
+                <a href="#">Esqueceu a senha?</a>
+            </div>
+
+        </form>
+
+        <div id="message"></div>
+
     </div>
+
+    <script>
+        const form = document.getElementById('loginForm');
+        const message = document.getElementById('message');
+
+        form.addEventListener('submit', function (e) {
+
+            e.preventDefault();
+
+            const email = document.getElementById('email').value;
+            const senha = document.getElementById('password').value;
+
+            if (email === 'admin@email.com' && senha === '123456') {
+
+                message.style.color = '#86efac';
+                message.innerHTML = '✅ Login realizado com sucesso!';
+
+            } else {
+
+                message.style.color = '#fecaca';
+                message.innerHTML = '❌ E-mail ou senha inválidos.';
+
+            }
+
+        });
+    </script>
+
 </body>
+
 </html>

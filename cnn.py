@@ -3,10 +3,10 @@ from mysql.connector import Error
 
 class ConexaoBD:
     def __init__(self):
-        self.host = "localhost" #substitua pelo ip do computador que está o mysql
-        self.database = "meu_db" # subustitua pelo nome do banco de dados 
-        self.user = "root"
-        self.password = "senac"
+        self.host = "172.16.78.72" #substitua pelo ip do computador que está o mysql
+        self.database = "db_jbl-solucions" # subustitua pelo nome do banco de dados 
+        self.user = "joao"
+        self.password = "joao123"
         self.port = 3306
 
     def conectar(self):
