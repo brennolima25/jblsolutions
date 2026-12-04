@@ -1,0 +1,44 @@
+/* --- Layout da tela de Fornecedores --- */
+.forn-grid {
+    display: grid;
+    grid-template-columns: minmax(320px, 420px) minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.forn-form-card {
+    padding: 24px;
+}
+
+.forn-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 18px;
+}
+
+.forn-name {
+    font-weight: 600;
+    color: var(--white);
+}
+
+.forn-doc {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.8rem;
+    color: var(--green-main);
+    font-weight: 600;
+}
+
+.forn-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 1024px) {
+    .forn-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novo Produto | JBL Solutions — Controle de Estoque</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/novo_produto.css') }}">
+</head>
+<body>
+    <div class="liquid-bg" aria-hidden="true">
+        <span class="liquid-wave wave-1"></span>
+        <span class="liquid-wave wave-2"></span>
+        <span class="liquid-wave wave-3"></span>
+    </div>
+
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div>
+                <div class="jbl-logo" aria-label="JBL Solutions">
+                    <span class="jbl-bold">JBL</span>
+                    <span class="jbl-light">Solutions</span>
+                </div>
+
+                <div class="nav-section-title">Principal</div>
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="/dashboard">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect width="7" height="9" x="3" y="3" rx="1"/>
+                                <rect width="7" height="5" x="14" y="3" rx="1"/>
+                                <rect width="7" height="9" x="14" y="12" rx="1"/>
+                                <rect width="7" height="5" x="3" y="16" rx="1"/>
+                            </svg>
+                            <span>Visão Geral</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/produtos">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+                                <path d="m3.3 7 8.7 5 8.7-5"/>
+                                <path d="M12 22V12"/>
+                            </svg>
+                            <span>Produtos</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/movimentacoes">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m16 3 4 4-4 4"/>
+                                <path d="M20 7H4"/>
+                                <path d="m8 21-4-4 4-4"/>
+                                <path d="M4 17h16"/>
+                            </svg>
+                            <span>Movimentações</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="nav-section-title">Cadastros</div>
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="/novo-produto" class="active">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 5v14"/>
+                                <path d="M5 12h14"/>
+                            </svg>
+                            <span>Novo Produto</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/fornecedores">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                            </svg>
+                            <span>Fornecedores</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="user-pill">
+                    <div class="user-avatar">JB</div>
+                    <div class="user-meta">
+                        <strong>Equipe JBL</strong>
+                        <span>Projeto Integrador</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div class="topbar-title">
+                    <h1>Novo Produto</h1>
+                    <p>Cadastrar item no catálogo de estoque da JBL Solutions</p>
+                </div>
+
+                <div class="topbar-actions">
+                    <a href="/produtos" class="btn-ghost" style="text-decoration: none;">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m12 19-7-7 7-7"/>
+                            <path d="M19 12H5"/>
+                        </svg>
+                        <span>Voltar para Produtos</span>
+                    </a>
+
+                    <div class="top-user-badge" title="Usuário logado">
+                        <div class="top-user-avatar">
+                            {{ session.get('usuario_iniciais', 'BL') }}
+                        </div>
+                        <div class="top-user-info">
+                            <strong>{{ session.get('usuario_nome', 'Brenno Lima') }}</strong>
+                            <span>{{ session.get('usuario_cargo', 'Administrador') }}</span>
+                        </div>
+                        <a href="/" class="logout-icon-btn" title="Sair do sistema" aria-label="Sair">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                                <polyline points="16 17 21 12 16 7"/>
+                                <line x1="21" x2="9" y1="12" y2="12"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </header>
+
+            <section class="glass-box form-panel" aria-label="Formulário de cadastro de produto">
+                {% if salvo %}
+                <div class="feedback-banner">
+                    Dados recebidos com sucesso! Pronto para conectar ao banco MySQL.
+                </div>
+                {% endif %}
+
+                <div class="panel-header">
+                    <div>
+                        <h2>Dados do Produto</h2>
+                        <p>Preencha as informações principais para controle de estoque</p>
+                    </div>
+                </div>
+
+                <form id="formNovoProduto" method="POST" action="/novo-produto">
+                    <div class="form-grid">
+                        <div class="field-group">
+                            <label for="codigo">Código do Item</label>
+                            <input type="text" id="codigo" name="codigo" placeholder="Ex: #EST-006" required>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="categoria">Categoria</label>
+                            <select id="categoria" name="categoria" required>
+                                <option value="">Selecione uma categoria</option>
+                                <option value="Armazenagem">Armazenagem</option>
+                                <option value="Identificação">Identificação</option>
+                                <option value="Embalagem">Embalagem</option>
+                                <option value="Segurança">Segurança</option>
+                            </select>
+                        </div>
+
+                        <div class="field-group full-width">
+                            <label for="nome">Nome do Produto</label>
+                            <input type="text" id="nome" name="nome" placeholder="Ex: Bobina de Papel Kraft 60cm" required>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="quantidade_atual">Quantidade Atual</label>
+                            <input type="number" id="quantidade_atual" name="quantidade_atual" min="0" value="0" required>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="estoque_minimo">Estoque Mínimo</label>
+                            <input type="number" id="estoque_minimo" name="estoque_minimo" min="0" value="10" required>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="valor_unitario">Valor Unitário (R$)</label>
+                            <input type="number" id="valor_unitario" name="valor_unitario" step="0.01" min="0" placeholder="0,00" required>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="unidade">Unidade de Medida</label>
+                            <select id="unidade" name="unidade">
+                                <option value="un">Unidade (un)</option>
+                                <option value="cx">Caixa (cx)</option>
+                                <option value="rl">Rolo (rl)</option>
+                                <option value="kg">Quilograma (kg)</option>
+                            </select>
+                        </div>
+
+                        <div class="field-group full-width">
+                            <label for="observacoes">Observações</label>
+                            <textarea id="observacoes" name="observacoes" placeholder="Informações adicionais, localização no galpão ou fornecedor..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" id="btnLimpar" class="btn-ghost">Limpar</button>
+                        <button type="submit" class="btn-primary-glass">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                                <polyline points="17 21 17 13 7 13 7 21"/>
+                                <polyline points="7 3 7 8 15 8"/>
+                            </svg>
+                            <span>Salvar Produto</span>
+                        </button>
+                    </div>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/novo_produto.js') }}"></script>
+</body>
+</html>

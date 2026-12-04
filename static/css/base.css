@@ -1,0 +1,119 @@
+:root {
+    --bg-dark: #0C1618;
+    --bg-surface: #122124;
+    --green-main: #46C590;
+    --green-deep: #298d64;
+    --white: #ffffff;
+    --text-muted: #93aba8;
+    --glass-panel: rgba(255, 255, 255, 0.04);
+    --glass-card: rgba(18, 33, 36, 0.68);
+    --glass-border: rgba(255, 255, 255, 0.12);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background-color: var(--bg-dark);
+    background-image:
+        radial-gradient(circle at 14% 18%, rgba(70, 197, 144, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 86% 84%, rgba(70, 197, 144, 0.14) 0%, transparent 46%),
+        radial-gradient(circle at 50% 50%, #101e21 0%, #0C1618 100%);
+    color: var(--white);
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* --- Camada líquida animada --- */
+.liquid-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.liquid-wave {
+    position: absolute;
+    border-radius: 43% 57% 66% 34% / 46% 38% 62% 54%;
+    filter: blur(55px);
+    animation: fluidMove 15s ease-in-out infinite alternate;
+}
+
+.wave-1 {
+    width: 480px;
+    height: 480px;
+    top: -140px;
+    left: -100px;
+    background: radial-gradient(circle at 30% 30%, rgba(70, 197, 144, 0.28), rgba(70, 197, 144, 0.04));
+}
+
+.wave-2 {
+    width: 540px;
+    height: 540px;
+    bottom: -170px;
+    right: -120px;
+    background: radial-gradient(circle at 65% 65%, rgba(70, 197, 144, 0.24), rgba(12, 22, 24, 0));
+    animation-duration: 19s;
+    animation-delay: -5s;
+}
+
+.wave-3 {
+    width: 300px;
+    height: 300px;
+    top: 44%;
+    left: 46%;
+    background: radial-gradient(circle, rgba(70, 197, 144, 0.14), transparent 70%);
+    animation-duration: 12s;
+    animation-delay: -2s;
+}
+
+@keyframes fluidMove {
+    0% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+        border-radius: 43% 57% 66% 34% / 46% 38% 62% 54%;
+    }
+    50% {
+        transform: translate(34px, -26px) rotate(14deg) scale(1.07);
+        border-radius: 62% 38% 36% 64% / 52% 60% 40% 48%;
+    }
+    100% {
+        transform: translate(-24px, 28px) rotate(-12deg) scale(0.95);
+        border-radius: 36% 64% 54% 46% / 44% 50% 50% 56%;
+    }
+}
+
+/* --- Logo JBL Solutions --- */
+.jbl-logo {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 10px;
+    user-select: none;
+    width: fit-content;
+    padding: 10px 18px;
+    border-radius: 18px;
+    background: rgba(12, 22, 24, 0.65);
+    border: 1px solid rgba(70, 197, 144, 0.24);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+}
+
+.jbl-logo .jbl-bold {
+    font-size: 2.05rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--green-main);
+    line-height: 1;
+}
+
+.jbl-logo .jbl-light {
+    font-size: 2.05rem;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    line-height: 1;
+}

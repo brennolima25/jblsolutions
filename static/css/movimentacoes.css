@@ -1,0 +1,53 @@
+/* --- Layout da tela de Movimentações --- */
+.mov-grid {
+    display: grid;
+    grid-template-columns: minmax(320px, 420px) minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.mov-form-card {
+    padding: 24px;
+}
+
+.mov-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 18px;
+}
+
+.tipo-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 700;
+}
+
+.tipo-entrada {
+    background: rgba(70, 197, 144, 0.16);
+    color: var(--green-main);
+    border: 1px solid rgba(70, 197, 144, 0.35);
+}
+
+.tipo-saida {
+    background: rgba(245, 158, 11, 0.15);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+.mov-history-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 1024px) {
+    .mov-grid {
+        grid-template-columns: 1fr;
+    }
+}
