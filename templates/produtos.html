@@ -178,7 +178,31 @@
                                 <th>Ações</th>
                             </tr>
                         </thead>
-                        <tbody id="produtosTableBody">
+                                               <tbody id="produtosTableBody">
+                            {% for p in produtos %}
+                            <tr data-status="{{ p.status_slug }}">
+                                <td>{{ p.codigo }}</td>
+                                <td>{{ p.nome }}</td>
+                                <td>{{ p.categoria }}</td>
+                                <td>{{ p.quantidade_atual }} {{ p.unidade }}</td>
+                                <td>{{ p.estoque_minimo }}</td>
+                                <td>R$ {{ "%.2f"|format(p.valor_unitario)|replace('.', ',') }}</td>
+                                <td><span class="badge {{ p.status_slug }}">{{ p.status_label }}</span></td>
+                                <td>
+                                    <form action="{{ url_for('produtos.editar_produto', produto_id=p.id) }}" method="POST" style="display:inline-flex; gap:4px; align-items:center;">
+                                        <input type="number" name="quantidade_atual" value="{{ p.quantidade_atual }}" min="0" style="width:68px;" aria-label="Quantidade">
+                                        <button type="submit" class="btn-ghost">Salvar Qtd</button>
+                                    </form>
+                                    <form action="{{ url_for('produtos.excluir_produto', produto_id=p.id) }}" method="POST" style="display:inline;">
+                                        <button type="submit" class="btn-ghost" onclick="return confirm('Excluir este produto?')">Excluir</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="8">Nenhum produto cadastrado no momento.</td>
+                            </tr>
+                            {% endfor %}
                         </tbody>
                     </table>
                 </div>

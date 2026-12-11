@@ -1,5 +1,5 @@
-from flask import Blueprint, render_template, request
-from cnn import ConexaoBD
+from flask import Blueprint, render_template, request, redirect, url_for
+from dados_temp import produtos_temp
 
 novo_produto_bp = Blueprint("novo_produto", __name__)
 
@@ -18,30 +18,20 @@ def novo_produto():
         unidade = request.form.get("unidade", "un").strip()
         observacoes = request.form.get("observacoes", "").strip()
 
-        conexao = ConexaoBD().conectar()
-        if conexao:
-            cursor = conexao.cursor()
-            sql = """
-                INSERT INTO produtos (
-                    codigo, nome, categoria, quantidade_atual,
-                    estoque_minimo, valor_unitario, unidade, observacoes
-                )
-                VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
-            """
-            valores = (
-                codigo,
-                nome,
-                categoria,
-                quantidade_atual,
-                estoque_minimo,
-                valor_unitario,
-                unidade,
-                observacoes,
-            )
-            cursor.execute(sql, valores)
-            conexao.commit()
-            cursor.close()
-            conexao.close()
-            salvo = True
+        novo_id = max([p["id"] for p in produtos_temp], default=0) + 1
+
+        produtos_temp.append({
+            "id": novo_id,
+            "codigo": codigo,
+            "nome": nome,
+            "categoria": categoria,
+            "quantidade_atual": quantidade_atual,
+            "estoque_minimo": estoque_minimo,
+            "valor_unitario": valor_unitario,
+            "unidade": unidade,
+            "observacoes": observacoes,
+        })
+        salvo = True
+        return redirect(url_for("produtos.produtos"))
 
     return render_template("novo_produto.html", salvo=salvo)
